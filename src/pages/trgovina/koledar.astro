@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+const months = [
+  { name: 'Marec', place: 'Martuljška skupina', image: '/images/calendar/marec.jpg', alt: 'Marec 2027 – Martuljška skupina' },
+  { name: 'April', place: 'Velika planina', image: '/images/calendar/april.jpg', alt: 'April 2027 – Velika planina' },
+  { name: 'Oktober', place: 'Bled', image: '/images/calendar/oktober.jpg', alt: 'Oktober 2027 – Blejsko jezero' },
+  { name: 'November', place: 'Trupejevo poldne', image: '/images/calendar/november.jpg', alt: 'November 2027 – jesenska pokrajina' },
+];
+---
+<BaseLayout title="Koledar 2027 – Skriti kotički slovenskih Alp | Alpix" description="Koledar 2027 – Skriti kotički slovenskih Alp. Oglejte si izbrane mesece in oddajte povpraševanje za naročilo.">
+  <section class="wrap page-intro">
+    <span class="eyebrow">ALPIX / TRGOVINA</span>
+    <h1 class="display">Skriti kotički<br/>slovenskih Alp</h1>
+    <p class="lead">Koledar 2027 prinaša izbor fotografij slovenskih Alp skozi vse leto. Spodaj si oglejte nekaj utrinkov iz koledarja.</p>
+    <a class="order-cta" href="/trgovina/narocilo/">NAROČI KOLEDAR <span>↗</span></a>
+    <div class="calendar-cover-feature"><img src="/images/calendar/cover-2027.jpg" alt="Naslovnica koledarja Alpix 2027 – Skriti kotički slovenskih Alp" loading="eager" /><p>Naslovnica koledarja 2027</p></div>
+  </section>
+  <section class="months wrap" aria-label="Predogled koledarja 2027">
+    {months.map((month) => <article class="month-card"><div class="month-image"><img src={month.image} alt={month.alt} loading="lazy" /></div><div class="month-caption"><h2>{month.name}</h2><p>{month.place}</p></div></article>)}
+  </section>
+  <section class="calendar-note wrap"><p>Želite svoj izvod koledarja?</p><a href="/trgovina/narocilo/" class="order-cta">ODDAJ NAROČILO <span>↗</span></a></section>
+</BaseLayout>
+<style>
+.order-cta{display:inline-flex;align-items:center;gap:35px;margin-top:22px;padding:15px 19px;border:1px solid #c9bd9d;font-size:10px;letter-spacing:.16em}.order-cta span{color:#d4c7a4;font-size:17px}.calendar-cover-feature{margin:38px auto 0;max-width:360px;text-align:center}.calendar-cover-feature img{display:block;width:100%;height:auto;border:1px solid #ffffff25}.calendar-cover-feature p{margin:10px 0 0;color:#aaa;font-size:10px;letter-spacing:.08em}.months{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;padding-bottom:75px}.month-card{margin:0;background:#171717;border:1px solid #ffffff18}.month-image{background:#222;overflow:hidden}.month-image img{display:block;width:100%;height:auto;transition:transform .8s ease}.month-card:hover img{transform:scale(1.018)}.month-caption{padding:17px 20px 19px}.month-caption h2{font:26px 'Playfair Display',serif;margin:0 0 5px}.month-caption p{font-size:11px;color:#aaa;margin:0}.calendar-note{padding:35px 0 100px;border-top:1px solid #ffffff25;display:flex;align-items:center;justify-content:space-between}.calendar-note p{font:clamp(24px,3vw,38px) 'Playfair Display',serif;margin:0}.calendar-note .order-cta{margin:0}@media(max-width:650px){.months{grid-template-columns:1fr;gap:18px}.calendar-note{align-items:flex-start;flex-direction:column;gap:12px;padding-bottom:65px}.month-caption h2{font-size:23px}}
+</style>
