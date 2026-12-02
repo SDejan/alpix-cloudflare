@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Naročilo koledarja 2027 | Alpix" description="Oddajte naročilo za koledar Alpix 2027 – Skriti kotički slovenskih Alp.">
+<section class="wrap page-intro">
+  <span class="eyebrow">ALPIX / TRGOVINA / NAROČILO</span>
+  <h1 class="display">Naročilo<br/>koledarja 2027</h1>
+  <p class="lead">Izpolnite spodnji obrazec. Po oddaji bomo prejeli vaše naročilo, vi pa boste na svoj e-poštni naslov prejeli potrditev. Podrobnosti glede plačila in dostave vam sporočimo naknadno.</p>
+</section>
+<section class="wrap order-layout">
+  <div class="order-aside"><img src="/images/calendar/cover-2027.jpg" alt="Naslovnica koledarja Alpix 2027 – Skriti kotički slovenskih Alp"/><div><span class="eyebrow">KOLEDAR 2027</span><h2>Skriti kotički slovenskih Alp</h2><p>Fotografije slovenskih gora in pokrajin skozi vse leto.</p></div></div>
+  <form id="order-form" class="order-form">
+    <div class="form-grid">
+      <label>Ime in priimek *<input name="name" autocomplete="name" required maxlength="100" /></label>
+      <label>E-poštni naslov *<input name="email" type="email" autocomplete="email" required maxlength="200" /></label>
+      <label>Telefon<input name="phone" type="tel" autocomplete="tel" maxlength="40" /></label>
+      <label>Število koledarjev *<input name="quantity" type="number" min="1" max="100" value="1" required /></label>
+      <label class="wide">Ulica in hišna številka *<input name="address" autocomplete="street-address" required maxlength="180" /></label>
+      <label>Poštna številka *<input name="postalCode" autocomplete="postal-code" required maxlength="20" /></label>
+      <label>Kraj *<input name="city" autocomplete="address-level2" required maxlength="100" /></label>
+      <label class="wide">Država *<input name="country" autocomplete="country-name" value="Slovenija" required maxlength="80" /></label>
+      <label class="wide">Opombe (neobvezno)<textarea name="notes" rows="4" maxlength="1000" placeholder="Dodatne informacije glede naročila ali dostave"></textarea></label>
+    </div>
+    <label class="consent"><input type="checkbox" name="privacy" required/><span>Strinjam se, da se navedeni podatki uporabijo za obravnavo in izvedbo tega naročila. *</span></label>
+    <label class="trap" aria-hidden="true">Ne izpolnjujte tega polja<input name="website" tabindex="-1" autocomplete="off" /></label>
+    <button type="submit" id="submit-button">ODDAJ NAROČILO <span>↗</span></button>
+    <p class="form-note">* Obvezna polja. To je trenutno naročilo s potrditvijo po e-pošti; spletno plačilo še ni vključeno.</p>
+    <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+  </form>
+</section>
+</BaseLayout>
+<script>
+const form = document.querySelector('#order-form');
+const button = document.querySelector('#submit-button');
+const status = document.querySelector('#form-status');
+form?.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (!form.reportValidity()) return;
+  button.disabled = true;
+  button.textContent = 'POŠILJAM…';
+  status.textContent = '';
+  status.className = 'form-status';
+  const payload = Object.fromEntries(new FormData(form).entries());
+  try {
+    const response = await fetch('/api/order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || 'Naročila trenutno ni bilo mogoče poslati.');
+    form.reset();
+    status.textContent = 'Hvala! Vaše naročilo smo prejeli. Potrditev smo poslali na vaš e-poštni naslov.';
+    status.classList.add('success');
+  } catch (error) {
+    status.textContent = error.message || 'Pri pošiljanju je prišlo do napake. Poskusite znova ali nam pišite na info@alpix.si.';
+    status.classList.add('error');
+  } finally {
+    button.disabled = false;
+    button.innerHTML = 'ODDAJ NAROČILO <span>↗</span>';
+  }
+});
+</script>
+<style>
+.order-layout{display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,85px);padding-bottom:100px}.order-aside{align-self:start;position:sticky;top:35px;background:#171717}.order-aside img{display:block;width:100%;height:auto}.order-aside div{padding:22px}.order-aside h2{font:27px/1.2 'Playfair Display',serif;margin:12px 0}.order-aside p{color:#aaa;line-height:1.7;font-size:12px}.order-form{border-top:1px solid #ffffff35;padding-top:22px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.form-grid label{display:flex;flex-direction:column;gap:8px;font-size:11px;color:#ddd;letter-spacing:.03em}.form-grid .wide{grid-column:1/-1}.form-grid input,.form-grid textarea{width:100%;border:1px solid #ffffff35;background:#171717;color:#fff;padding:13px 14px;border-radius:0;font:14px Montserrat,Arial,sans-serif;outline:none}.form-grid input:focus,.form-grid textarea:focus{border-color:#d4c7a4}.form-grid textarea{resize:vertical}.consent{display:flex;gap:11px;align-items:flex-start;margin:22px 0;color:#aaa;font-size:11px;line-height:1.6}.consent input{accent-color:#c9bd9d;margin-top:2px}.order-form button{width:100%;display:flex;justify-content:space-between;align-items:center;padding:17px 18px;border:1px solid #c9bd9d;background:#c9bd9d;color:#111;font-size:10px;letter-spacing:.15em;cursor:pointer}.order-form button:disabled{opacity:.6;cursor:wait}.order-form button span{font-size:18px}.form-note{font-size:10px;line-height:1.6;color:#888}.form-status{font-size:12px;line-height:1.6;margin-top:16px}.form-status.success{color:#a9d7a8}.form-status.error{color:#f0a4a4}.trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}@media(max-width:760px){.order-layout{grid-template-columns:1fr;padding-bottom:65px}.order-aside{position:static;display:grid;grid-template-columns:110px 1fr;align-items:center}.order-aside img{height:155px;object-fit:cover;object-position:top}.order-aside div{padding:12px}.order-aside h2{font-size:21px}.order-aside p{font-size:11px;margin-bottom:0}}@media(max-width:480px){.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}.order-aside{grid-template-columns:90px 1fr}.order-aside img{height:130px}}
+</style>
