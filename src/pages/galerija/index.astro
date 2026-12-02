@@ -1,0 +1,6 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { galleryLinks } from '../../data.js';
+---
+<BaseLayout title="Galerija – Alpix"><section class="wrap page-intro"><span class="eyebrow">ALPIX / PORTFOLIO</span><h1 class="display">Galerija</h1><p class="lead">Izberite fotografsko področje in odkrijte zgodbe skozi objektiv.</p></section><section class="wrap simple-list">{galleryLinks.map(g=><a href={g.local}>{g.title}<span>↗</span></a>)}</section><section class="wrap note"><p>Pokrajinska galerija vključuje sklope V Gore, Pokrajina, Svet ponoči, Na obali ter Živali in Rastline. Posamezne albume bomo postopoma dopolnili z originalnimi fotografijami.</p></section></BaseLayout>
+<style>.note{padding-top:40px;color:#999;line-height:1.8}.note a{color:#ddd;font-size:11px}</style>
